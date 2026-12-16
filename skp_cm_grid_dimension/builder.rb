@@ -39,7 +39,7 @@ module SkpCm
           y = y_pos
           # Start from behind the row label (A, B, C) which is at -label_offset
           start_pt = Geom::Point3d.new(-label_offset, y, base_height_inch)
-          end_pt = Geom::Point3d.new(total_width + line_extension, y, base_height_inch)
+          end_pt = Geom::Point3d.new(total_width + label_offset, y, base_height_inch)
           grid_entities.add_cline(start_pt, end_pt)
         end
         
@@ -47,7 +47,7 @@ module SkpCm
         column_positions.each do |x_pos|
           x = x_pos
           # Start from behind the column label (1, 2, 3) which is at total_depth + label_offset
-          start_pt = Geom::Point3d.new(x, -(label_offset - label_gap), base_height_inch)
+          start_pt = Geom::Point3d.new(x, -label_offset, base_height_inch)
           end_pt = Geom::Point3d.new(x, total_depth + label_offset, base_height_inch)
           grid_entities.add_cline(start_pt, end_pt)
         end
